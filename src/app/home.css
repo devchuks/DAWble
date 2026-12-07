@@ -1,0 +1,682 @@
+/* Home page and dialogs. Colours from tokens.css only. */
+
+.home {
+  position: relative;
+  min-height: 100vh;
+  background-color: var(--bg-app);
+  color: var(--text);
+  /* The studio locks scrolling on its own screen; the start page is a normal scrolling page. */
+  /* clip, not hidden: hidden would make this a scroll box and stop the sticky background. */
+  overflow-x: clip;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ---------- The backdrop: a step sequencer seen at an angle, a beat playing across it ---------- */
+/* Behind the first screen, along its bottom edge, centred and full width at every size (owner,
+   30 Nov 2026: it sat at the bottom right and below the fold on phones). Straight-on (no sideways
+   tilt), so it stays centred. */
+.home-backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  perspective: 900px;
+  /* Fades out towards the top and the sides, so the content stays clear. */
+  mask-image: linear-gradient(to top, black 0%, black 18%, transparent 62%), linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-composite: intersect;
+}
+.home-grid {
+  position: absolute;
+  left: 50%;
+  bottom: -2vh;
+  display: grid;
+  gap: 10px;
+  width: max(140vw, 900px);
+  translate: -50% 0;
+  transform: rotateX(60deg);
+  transform-origin: 50% 100%;
+}
+.home-row {
+  display: grid;
+  grid-template-columns: repeat(var(--steps), 1fr);
+  gap: 6px;
+}
+.home-step {
+  aspect-ratio: 2 / 3;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--text-dim) 8%, transparent);
+}
+.home-step[data-beat] {
+  background: color-mix(in srgb, var(--text-dim) 13%, transparent);
+}
+.home-step[data-lit] {
+  background: color-mix(in srgb, var(--ch) 50%, transparent);
+  animation: home-hit var(--loop) linear infinite;
+}
+@keyframes home-hit {
+  0% {
+    background: var(--ch);
+  }
+  8%,
+  100% {
+    background: color-mix(in srgb, var(--ch) 50%, transparent);
+  }
+}
+.home-playhead {
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: 0;
+  width: 2px;
+  border-radius: 1px;
+  /* The playhead glows, as it did in the first version (owner, 28 Nov 2026); the steps stay flat. */
+  background: var(--signal-now);
+  box-shadow:
+    0 0 10px var(--signal-now),
+    0 0 26px color-mix(in srgb, var(--signal-now) 60%, transparent);
+  animation: home-sweep var(--loop) linear infinite;
+}
+@keyframes home-sweep {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-step[data-lit],
+  .home-playhead {
+    animation: none;
+  }
+}
+
+/* ---------- Below the first screen: mixer meters, fading in under the backdrop ---------- */
+.home-below {
+  position: relative;
+  isolation: isolate;
+}
+/* Mixer meters along the bottom of the window: a layer as tall as this part of the page, with a
+   window-sized view that stays in place (sticky) while the page scrolls past, fading in at the top. */
+.home-meters {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  mask-image: linear-gradient(to bottom, transparent 0, transparent 320px, black 760px);
+  pointer-events: none;
+}
+.home-meters-view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  perspective: 900px;
+  /* Fades out towards the top and the sides, as the first screen's backdrop does. */
+  mask-image: linear-gradient(to top, black 0%, black 10%, transparent 45%), linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  mask-composite: intersect;
+}
+.home-meters-row {
+  position: absolute;
+  left: 50%;
+  bottom: -2vh;
+  display: grid;
+  grid-template-columns: repeat(40, 1fr);
+  align-items: end;
+  gap: 8px;
+  width: max(140vw, 900px);
+  height: 46vh;
+  translate: -50% 0;
+  transform: rotateX(60deg);
+  transform-origin: 50% 100%;
+  opacity: 0.55;
+}
+/* One meter: lit segments in its channel colour, rising and falling. */
+.home-meter {
+  height: 100%;
+  border-radius: 3px;
+  background: repeating-linear-gradient(to top, color-mix(in srgb, var(--ch) 70%, transparent) 0 10px, transparent 10px 14px);
+  transform-origin: 50% 100%;
+  animation: home-level-a 1.7s ease-in-out infinite;
+}
+.home-meter[data-motion="1"] {
+  animation-name: home-level-b;
+  animation-duration: 1.3s;
+}
+.home-meter[data-motion="2"] {
+  animation-name: home-level-c;
+  animation-duration: 2.1s;
+}
+.home-meter[data-motion="3"] {
+  animation-name: home-level-b;
+  animation-duration: 1.9s;
+}
+@keyframes home-level-a {
+  0%,
+  100% {
+    scale: 1 0.25;
+  }
+  20% {
+    scale: 1 0.8;
+  }
+  45% {
+    scale: 1 0.4;
+  }
+  70% {
+    scale: 1 0.65;
+  }
+}
+@keyframes home-level-b {
+  0%,
+  100% {
+    scale: 1 0.5;
+  }
+  30% {
+    scale: 1 0.2;
+  }
+  55% {
+    scale: 1 0.9;
+  }
+  80% {
+    scale: 1 0.35;
+  }
+}
+@keyframes home-level-c {
+  0%,
+  100% {
+    scale: 1 0.35;
+  }
+  25% {
+    scale: 1 0.6;
+  }
+  50% {
+    scale: 1 0.15;
+  }
+  75% {
+    scale: 1 0.75;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-meter {
+    animation: none;
+    scale: 1 0.4;
+  }
+}
+
+/* ---------- Top bar ---------- */
+.home-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 20px 24px;
+}
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-name {
+  font: var(--fw-strong) 20px/1 var(--font-sans);
+  color: var(--text-strong);
+}
+.home-top-link {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.home-top-link:hover {
+  color: var(--text-strong);
+}
+
+/* ---------- First screen: what it is, the two ways in, the studio ---------- */
+.home-hero {
+  position: relative;
+  display: grid;
+  align-content: start;
+  row-gap: 32px;
+  /* Room under the text for the backdrop to show; the screenshot follows, never on top of it. */
+  padding: 72px max(24px, calc((100% - 1152px) / 2)) 200px;
+}
+.home-hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+.home-lead-shot {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 100%);
+  margin: -120px auto 0;
+  padding: 0 24px;
+}
+.home-hero h1 {
+  margin: 0 0 18px;
+  font: var(--fw-strong) clamp(30px, 4.4vw, 48px) / 1.12 var(--font-sans);
+  letter-spacing: -0.015em;
+  color: var(--text-strong);
+}
+.home-hero p,
+.home-section-text p {
+  margin: 0 0 10px;
+  max-width: 62ch;
+  color: var(--text);
+}
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  font: var(--fw-strong) 15px var(--font-sans);
+  color: var(--text-strong);
+  text-decoration: none;
+  transition: background var(--dur-fast, 120ms);
+}
+.home-button:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.home-button:disabled {
+  opacity: 0.6;
+}
+.home-button svg {
+  width: 16px;
+  height: 16px;
+}
+.home-button-primary {
+  background: var(--ch-0);
+  box-shadow: none;
+  color: var(--n1);
+}
+.home-button-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ch-0) 85%, var(--text-strong));
+}
+
+.home-shot {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--bg-panel);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 24px 60px var(--overlay-shadow);
+}
+.home-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Sections: text beside a screenshot, alternating sides on wide screens ---------- */
+.home-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 64px 24px;
+}
+.home-section + .home-section {
+  border-top: var(--hairline) solid var(--line);
+}
+/* Each section: a glow in its channel colour, on alternating sides. */
+.home-section {
+  position: relative;
+  isolation: isolate;
+}
+.home-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 10%;
+  right: -10%;
+  width: 60%;
+  height: 80%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--glow, var(--ch-0)) 22%, transparent), transparent);
+  filter: blur(40px);
+  pointer-events: none;
+}
+.home-section[data-flip]::before {
+  right: auto;
+  left: -10%;
+}
+.home-section-text h2 {
+  margin: 0 0 12px;
+  font: var(--fw-strong) clamp(22px, 2.6vw, 30px) / 1.2 var(--font-sans);
+  color: var(--text-strong);
+}
+@media (min-width: 900px) {
+  .home-feature {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 48px;
+  }
+  .home-feature[data-flip] .home-section-text {
+    order: 2;
+  }
+}
+
+/* ---------- Open project file and recent projects, beside the heading ---------- */
+@media (min-width: 960px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+    column-gap: 56px;
+  }
+}
+.home-side {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-6);
+  align-self: start;
+  margin-top: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg-panel) 88%, transparent);
+  box-shadow: inset 0 0 0 1px var(--line);
+  backdrop-filter: blur(6px);
+}
+.home-recent ul {
+  max-height: 280px;
+  overflow: auto;
+}
+.home-gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.home-gallery-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.home-gallery-picks [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--select);
+  color: var(--text-strong);
+}
+.home-foot {
+  display: flex;
+  justify-content: space-between;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+  padding: 24px 24px 40px;
+  border-top: var(--hairline) solid var(--line);
+  color: var(--text-dim);
+}
+.home-foot a {
+  color: var(--text);
+}
+.home-foot a:hover {
+  color: var(--text-strong);
+}
+/* The studio's Sequencer panel, at page size. */
+.home-sequencer {
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.home-sequencer .sequencer-rows {
+  padding: var(--sp-4);
+}
+.home-start {
+  display: grid;
+  gap: var(--sp-3);
+}
+.home-card {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--sp-4);
+  padding: var(--sp-4);
+  border-radius: 6px;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--text);
+  text-align: left;
+  text-decoration: none;
+  transition:
+    background var(--dur-fast, 120ms),
+    box-shadow var(--dur-fast, 120ms);
+}
+.home-card:hover:not(:disabled) {
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.home-card:disabled {
+  opacity: 0.6;
+}
+.home-card-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: var(--bg-input);
+  color: var(--text-strong);
+}
+.home-card-primary .home-card-icon {
+  background: var(--ch-0);
+  color: var(--n1);
+}
+.home-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.home-card-text strong,
+.home-project-text strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: var(--fw-strong) var(--fs-name) var(--font-sans);
+  color: var(--text-strong);
+}
+.home-card-text span,
+.home-project-text span,
+.home-empty,
+.home-confirm {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.home-error {
+  margin: 0;
+  color: var(--signal-warn);
+}
+.home-start h2,
+.home-recent h2 {
+  margin: 0 0 var(--sp-3);
+  font: var(--fw-strong) var(--fs-meta) var(--font-sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+.home-recent ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-radius: 6px;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.home-empty {
+  margin: 0;
+}
+.home-project {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
+}
+.home-project + .home-project {
+  border-top: var(--hairline) solid var(--line);
+}
+.home-project[data-removing] {
+  grid-template-columns: 1fr;
+}
+.home-project a {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-width: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+.home-project a:hover .home-project-text strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-faces {
+  display: flex;
+}
+.home-face {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--face);
+  box-shadow: 0 0 0 2px var(--bg-panel);
+  font: var(--fw-strong) 11px var(--font-sans);
+  color: var(--n1);
+}
+.home-face:first-child {
+  margin-left: 0;
+}
+.home-project-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.home-confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-2);
+}
+.home-confirm > span {
+  flex: 1;
+}
+
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--overlay-shadow);
+}
+.dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  width: 340px;
+  margin: 0;
+  padding: var(--sp-6);
+  background: var(--n3);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 12px 32px var(--overlay-shadow);
+}
+.dialog h1 {
+  margin: 0;
+  font: var(--fw-strong) var(--fs-title) var(--font-sans);
+  color: var(--text-strong);
+}
+.dialog-note {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.dialog-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  color: var(--text-dim);
+}
+.dialog-field input {
+  height: 30px;
+  padding: 0 var(--sp-4);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--n1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-name);
+  color: var(--text-strong);
+  outline: none;
+  user-select: text;
+}
+.dialog-field input:focus {
+  box-shadow: inset 0 0 0 1px var(--select);
+}
+.dialog-colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.dialog-colors legend {
+  margin-bottom: var(--sp-2);
+  padding: 0;
+  color: var(--text-dim);
+}
+.dialog-swatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  width: 56px;
+  padding: var(--sp-2) 0;
+  border-radius: var(--radius-control);
+  color: var(--text-dim);
+  font-size: var(--fs-meta);
+}
+.dialog-swatch i {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--person);
+}
+.dialog-swatch span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dialog-swatch:hover:not(:disabled) {
+  background: var(--bg-hover);
+}
+.dialog-swatch[aria-pressed="true"] {
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 2px var(--person);
+}
+.dialog-swatch:disabled {
+  opacity: 0.4;
+}
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--sp-3);
+}
+.dialog-primary {
+  box-shadow: inset 0 0 0 1px var(--select);
+  color: var(--text-strong);
+}
+
+

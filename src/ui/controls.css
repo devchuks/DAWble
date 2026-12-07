@@ -1,0 +1,618 @@
+/*
+ * Core controls. Colours come only from tokens.css.
+ * [data-force] attributes let the control sheet show hover/focus states statically.
+ */
+
+/* ---------- Step ---------- */
+.steprow {
+  display: flex;
+  align-items: center;
+  gap: var(--step-gap);
+  padding: 3px 0 6px;
+  touch-action: none;
+}
+
+.step {
+  position: relative;
+  flex: none;
+  width: var(--step-w);
+  height: var(--step-h);
+  border-radius: var(--radius-control);
+  background: var(--step-off);
+  box-shadow: inset 0 0 0 1px var(--step-edge);
+  transition: background-color var(--dur-state);
+}
+.step[data-alt] {
+  background: var(--step-off-alt);
+}
+.step[data-group-start] {
+  margin-left: calc(var(--group-gap) - var(--step-gap));
+}
+.step:hover,
+.step[data-force="hover"] {
+  background: color-mix(in oklch, var(--step-off) 82%, var(--n12));
+}
+.step[data-on] {
+  background: var(--ch);
+  box-shadow: none;
+}
+.step[data-on]:hover,
+.step[data-on][data-force="hover"] {
+  background: color-mix(in oklch, var(--ch) 75%, var(--n12));
+}
+/* Your playhead: a bar under the current step, visible on lit and unlit steps alike. */
+/* A partner pointing at this step: outline in their colour (fill = channel, outline = person). */
+.step[data-mark] {
+  outline: 2px solid var(--mark);
+  outline-offset: 1px;
+}
+.step[data-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 2px;
+  background: var(--signal-now);
+}
+.step:disabled {
+  opacity: 0.4;
+}
+.step[data-force="focus"] {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+/* ---------- Mute light ---------- */
+.mutelight {
+  display: grid;
+  place-items: center;
+  width: calc(22px * var(--ui-scale));
+  height: calc(22px * var(--ui-scale));
+  border-radius: 50%;
+}
+.mutelight:hover,
+.mutelight[data-force="hover"] {
+  background: var(--bg-hover);
+}
+.mutelight-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.mutelight[data-lit] .mutelight-dot {
+  background: var(--ch);
+  box-shadow: none;
+}
+.mutelight[data-solo] .mutelight-dot {
+  outline: 1.5px solid var(--select);
+  outline-offset: 2px;
+}
+
+/* ---------- Numeric field and readout (the "display" surface) ---------- */
+.numfield,
+.readout {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  height: calc(32px * var(--ui-scale));
+  padding: 3px var(--sp-4) 0;
+  background: var(--n1);
+  border-radius: var(--radius-control);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.numfield {
+  cursor: ns-resize;
+}
+.numfield:hover,
+.numfield[data-force="hover"] {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.numfield-value,
+.readout,
+.numfield-input {
+  font-size: var(--fs-readout);
+  font-weight: var(--fw-strong);
+  line-height: 26px;
+  color: var(--text-strong);
+}
+.numfield-input {
+  width: 6ch;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.numfield-unit {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.numfield-wrap {
+  position: relative;
+  display: inline-flex;
+}
+.numfield[aria-expanded="true"] {
+  box-shadow: inset 0 0 0 1px var(--select);
+}
+
+/* ---------- Preset panel (BPM) ---------- */
+.presetpanel {
+  position: absolute;
+  top: calc(100% + var(--sp-2));
+  left: 0;
+  z-index: 40;
+  width: 228px;
+  padding: var(--sp-4);
+  background: var(--n3);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 8px 24px var(--overlay-shadow);
+}
+.presetpanel-type {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--text-dim);
+}
+.presetpanel-type input {
+  flex: 1;
+  min-width: 0;
+  height: calc(28px * var(--ui-scale));
+  padding: 0 var(--sp-3);
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--n1);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: var(--fs-name);
+  font-weight: var(--fw-strong);
+  color: var(--text-strong);
+  outline: none;
+  user-select: text;
+}
+.presetpanel-type input:focus {
+  box-shadow: inset 0 0 0 1px var(--select);
+}
+.presetpanel-type input[data-invalid] {
+  box-shadow: inset 0 0 0 1px var(--signal-warn);
+}
+.presetpanel-error {
+  margin: var(--sp-2) 0 0;
+  font-size: var(--fs-meta);
+  color: var(--signal-warn);
+}
+.presetpanel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--sp-1);
+  margin-top: var(--sp-4);
+}
+.presetpanel-item {
+  height: calc(26px * var(--ui-scale));
+  border-radius: var(--radius-control);
+  font-size: var(--fs-label);
+  color: var(--text);
+}
+.presetpanel-item:hover {
+  background: var(--bg-hover);
+}
+.presetpanel-item[aria-pressed="true"] {
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 1px var(--select);
+}
+
+/* ---------- Tool and transport buttons ---------- */
+.toolbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  height: calc(24px * var(--ui-scale));
+  padding: 0 var(--sp-3);
+  border-radius: var(--radius-control);
+  /* A resting surface and edge: it looks pressable before you hover it. */
+  background: var(--bg-control);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+  color: var(--text);
+}
+.toolbtn svg {
+  color: var(--icon);
+}
+.toolbtn:hover,
+.toolbtn[data-force="hover"],
+.transportbtn:hover,
+.transportbtn[data-force="hover"] {
+  background: var(--bg-hover);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+.toolbtn:active,
+.transportbtn:active {
+  background: var(--bg-pressed);
+}
+.toolbtn[aria-pressed="true"] {
+  color: var(--text-strong);
+  box-shadow: inset 0 0 0 1px var(--select);
+}
+.toolbtn[aria-pressed="true"] svg {
+  color: var(--text-strong);
+}
+/*
+ * On/off buttons with a colour (panel buttons, Piano Roll tools): off, the icon is its colour,
+ * faint, with no fill; on, the button fills with the colour and the icon turns dark. The
+ * difference has to read at a glance (owner, 28 Nov 2026).
+ */
+.toolbtn[data-accent] svg {
+  color: color-mix(in srgb, var(--accent) 55%, var(--text-dim));
+}
+.toolbtn[data-accent][aria-pressed="true"] {
+  background: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+  color: var(--text-on-fill);
+}
+.toolbtn[data-accent][aria-pressed="true"] svg {
+  color: var(--text-on-fill);
+}
+.toolbtn[data-accent][aria-pressed="true"]:hover {
+  background: color-mix(in srgb, var(--accent) 85%, var(--text-strong));
+}
+.toolbtn:disabled {
+  color: var(--text-disabled);
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.toolbtn:disabled svg {
+  color: var(--text-disabled);
+}
+.toolbtn[data-compact] {
+  gap: 3px;
+  padding: 0 var(--sp-2);
+}
+.toolbtn-key {
+  font: var(--fw-label) var(--fs-meta) var(--font-mono);
+  color: var(--text-dim);
+}
+
+.transportbtn {
+  display: grid;
+  place-items: center;
+  width: calc(32px * var(--ui-scale));
+  height: calc(28px * var(--ui-scale));
+  border-radius: var(--radius-control);
+  color: var(--text);
+  background: var(--bg-control);
+  box-shadow: inset 0 0 0 1px var(--line-control);
+}
+.transportbtn[aria-pressed="true"] {
+  color: var(--signal-now);
+}
+.transportbtn[data-record] {
+  color: var(--icon);
+}
+.transportbtn[data-record][aria-pressed="true"] {
+  color: var(--signal-record);
+}
+
+/* ---------- Pattern item ---------- */
+.patternitem {
+  position: relative;
+}
+.patternitem-main {
+  display: grid;
+  grid-template-columns: 18px 4px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: var(--sp-3);
+  width: 100%;
+  height: var(--row-h);
+  padding: 0 var(--sp-5) 0 var(--sp-4);
+  text-align: left;
+  color: var(--text);
+}
+.patternitem-main:hover,
+.patternitem-main[data-force="hover"] {
+  background: var(--bg-hover);
+}
+.patternitem[data-selected] .patternitem-main {
+  background: var(--bg-input);
+  box-shadow: inset 2px 0 0 var(--select);
+  color: var(--text-strong);
+}
+.patternitem-num {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.patternitem-chip {
+  width: 4px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--chip);
+}
+.patternitem-name {
+  overflow: hidden;
+  font: var(--fw-strong) var(--fs-name) var(--font-cond);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.patternitem-preview {
+  width: 48px;
+  height: 12px;
+}
+/* A caret in the partner's colour: "they are on this pattern". */
+.patternitem-partner {
+  position: absolute;
+  top: 50%;
+  right: 2px;
+  width: 0;
+  height: 0;
+  translate: 0 -50%;
+  border-block: 5px solid transparent;
+  border-right: 6px solid var(--partner);
+}
+.patternitem-rename {
+  width: 100%;
+  height: var(--row-h);
+  padding: 0 var(--sp-4);
+  border: 0;
+  background: var(--bg-input);
+  box-shadow: inset 0 0 0 1px var(--select);
+  font: var(--fw-strong) var(--fs-name) var(--font-cond);
+  color: var(--text-strong);
+  outline: none;
+  user-select: text;
+}
+
+/* ---------- Menu ---------- */
+.menu {
+  position: fixed;
+  z-index: 50;
+  min-width: 160px;
+  padding: var(--sp-1) 0;
+  background: var(--n3);
+  box-shadow:
+    0 0 0 1px var(--line-strong),
+    0 8px 24px var(--overlay-shadow);
+}
+.menu button {
+  display: block;
+  width: 100%;
+  height: calc(26px * var(--ui-scale));
+  padding: 0 var(--sp-5);
+  text-align: left;
+}
+.menu button:hover,
+.menu button:focus-visible {
+  background: var(--bg-pressed);
+  outline: none;
+}
+.menu button:disabled {
+  color: var(--text-disabled);
+}
+.menu button > svg {
+  margin-right: var(--sp-2);
+  vertical-align: middle;
+}
+
+/* ---------- Hint bar and connection status ---------- */
+.hintbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-6);
+  height: var(--statusbar-h);
+  padding: 0 var(--sp-4);
+  border-top: var(--hairline) solid var(--line);
+  background: var(--n1);
+  font-size: 13px;
+}
+.hintbar-hint {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-5);
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  color: var(--text-strong);
+  white-space: nowrap;
+}
+.hintbar-keys {
+  color: var(--text);
+}
+/* Messages (undo, invites, partners) stand out from hover hints: a lit strip with a bar. */
+.hintbar-hint[data-event] {
+  margin-left: calc(-1 * var(--sp-4));
+  padding: 0 var(--sp-4);
+  background: var(--n3);
+  box-shadow: inset 3px 0 0 var(--signal-now);
+  font-weight: 600;
+}
+.hintbar-action {
+  color: var(--text-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.hintbar-right {
+  display: flex;
+  flex: none;
+  gap: var(--sp-6);
+}
+
+.connstatus {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  color: var(--text-dim);
+}
+.connstatus-mark {
+  width: 6px;
+  height: 6px;
+  background: var(--icon);
+}
+.connstatus[data-state="local"] .connstatus-mark {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--icon);
+}
+.connstatus[data-state="offline"],
+.connstatus[data-state="reconnecting"],
+.connstatus[data-state="quota"],
+.connstatus[data-state="linkChanged"] {
+  color: var(--signal-warn);
+}
+.connstatus[data-state="offline"] .connstatus-mark,
+.connstatus[data-state="reconnecting"] .connstatus-mark,
+.connstatus[data-state="quota"] .connstatus-mark,
+.connstatus[data-state="linkChanged"] .connstatus-mark {
+  background: var(--signal-warn);
+}
+.connstatus-code {
+  color: var(--text);
+}
+
+/* ---------- Presence chip ---------- */
+.presencechip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-3);
+  height: calc(28px * var(--ui-scale));
+  padding: 0 var(--sp-4) 0 var(--sp-1);
+  border-radius: var(--radius-control);
+}
+.presencechip:hover,
+.presencechip[data-force="hover"] {
+  background: var(--bg-hover);
+}
+.presencechip[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--person);
+}
+.presencechip-ring {
+  display: grid;
+  place-items: center;
+  width: calc(22px * var(--ui-scale));
+  height: calc(22px * var(--ui-scale));
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--person);
+  font: var(--fw-strong) 10px var(--font-sans);
+  color: var(--text-strong);
+}
+.presencechip[data-state="away"] .presencechip-ring,
+.presencechip[data-state="reconnecting"] .presencechip-ring {
+  box-shadow: inset 0 0 0 2px var(--line-strong);
+}
+.presencechip-name {
+  font: var(--fw-strong) var(--fs-label) var(--font-sans);
+}
+.presencechip-state {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.presencechip-where {
+  padding: 1px var(--sp-2);
+  border-radius: var(--radius-control);
+  background: color-mix(in srgb, var(--person) 18%, transparent);
+  color: var(--text-strong);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+/* ---------- Knob (channel volume and pan, channel settings) ---------- */
+.knob {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: ns-resize;
+  touch-action: none;
+}
+.knob:focus-visible {
+  outline: 1px solid var(--focus);
+  outline-offset: 1px;
+}
+.knob svg {
+  display: block;
+  overflow: visible;
+}
+.knob-track {
+  fill: none;
+  stroke: var(--line-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.knob-value {
+  fill: none;
+  stroke: var(--n10);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.knob[data-changed] .knob-value {
+  stroke: var(--text-strong);
+}
+.knob-pointer {
+  stroke: var(--text-strong);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* A lit step's fill height shows a velocity below the default 100 (wheel over it to change). */
+.step[data-on] {
+  --vel: 1;
+  background: linear-gradient(to top, var(--ch) calc(var(--vel) * 100%), var(--step-off-alt) calc(var(--vel) * 100%));
+}
+
+/* ---------- Words beside icons, when there's room (28 Nov 2026) ---------- */
+.toolbtn-label {
+  display: none;
+  white-space: nowrap;
+}
+@media (min-width: 1500px) {
+  .toolbtn-label[data-words="wide"] {
+    display: inline;
+  }
+}
+@media (min-width: 1800px) {
+  .toolbtn-label[data-words="wider"] {
+    display: inline;
+  }
+}
+
+/* ---------- Tooltips: the name of an icon button, on hover ---------- */
+.tooltip {
+  position: fixed;
+  z-index: 100;
+  translate: -50% 0;
+  padding: var(--sp-1) var(--sp-3);
+  border-radius: var(--radius-control);
+  background: var(--n12);
+  color: var(--n1);
+  font: var(--fw-label) var(--fs-label) var(--font-sans);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.tooltip[data-above] {
+  translate: -50% -100%;
+}
+
+/* ---------- Partners' cursors over DOM panels (Sequencer, Mixer) ---------- */
+.partnercursors {
+  position: absolute;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+.partnercursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transition: transform 60ms linear;
+}
+.partnercursor svg {
+  display: block;
+  fill: var(--person);
+  stroke: var(--overlay-shadow);
+  stroke-width: 1;
+}
+.partnercursor span {
+  position: absolute;
+  left: 10px;
+  top: 14px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--person);
+  color: var(--n1);
+  font: 600 10px/14px var(--font-cond);
+  white-space: nowrap;
+}

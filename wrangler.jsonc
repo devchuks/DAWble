@@ -1,0 +1,33 @@
+{
+  // One Worker serves the app (static assets), the API (/api/*) and sync (/parties/*).
+  // See docs/05-server.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dawble",
+  "main": "./worker/index.ts",
+  // No public workers.dev address (owner, 28 Nov 2026: only pages.dev). The site is
+  // https://dawble.pages.dev; Pages reaches this Worker through a service binding
+  // (scripts/deploy-pages.mjs), which needs no public address.
+  "workers_dev": false,
+  "preview_urls": false,
+  "compatibility_date": "2026-11-20",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/parties/*"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "DawbleRoom", "class_name": "DawbleRoom" },
+      // Per-address counts for project creation and uploads (worker/limits.ts).
+      { "name": "AddressLimits", "class_name": "AddressLimits" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["DawbleRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["AddressLimits"] }
+  ],
+  "vars": {
+    // Exact origins allowed to open a sync connection, comma-separated. The dev server is added
+    // automatically in development (see worker/index.ts).
+    "ALLOWED_ORIGINS": ""
+  }
+}

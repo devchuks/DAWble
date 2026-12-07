@@ -1,0 +1,6 @@
+dist
+node_modules
+research_notes
+reports
+docs
+package-lock.json

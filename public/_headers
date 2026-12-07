@@ -1,0 +1,8 @@
+# Security headers for every page and file Cloudflare serves (docs/05-server.md#security).
+# Only this site's own scripts, styles, fonts and connections; inline styles are allowed because
+# React sets style attributes; data: and blob: for cursors, waveforms and the clock worker.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Frame-Options: DENY

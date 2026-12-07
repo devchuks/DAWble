@@ -1,0 +1,325 @@
+/*
+ * The only file allowed to contain colour values (enforced by tests/unit/copy.test.ts).
+ * Contrast targets are checked by tests/unit/contrast.test.ts.
+ * Rationale: docs/09-ui-design.md §4–6.
+ */
+:root {
+  /* Neutral ramp: OKLCH, hue 70, chroma 0.008. Higher surfaces are lighter. */
+  --n1: oklch(0.16 0.008 70); /* app background, readout display */
+  --n2: oklch(0.19 0.008 70); /* panel background */
+  --n3: oklch(0.22 0.008 70); /* input background */
+  --n4: oklch(0.25 0.008 70); /* control hover */
+  --n5: oklch(0.28 0.008 70); /* control pressed */
+  --n6: oklch(0.36 0.008 70); /* hairline */
+  --n7: oklch(0.44 0.008 70); /* strong border, bar line */
+  --n8: oklch(0.6 0.008 70); /* disabled text */
+  --n9: oklch(0.68 0.008 70); /* icons, secondary marks */
+  --n10: oklch(0.78 0.008 70); /* dim text */
+  --n11: oklch(0.88 0.008 70); /* text */
+  --n12: oklch(0.95 0.008 70); /* strong text, selection outline, focus */
+
+  /*
+   * Sequencer steps: dark cells with a light edge, like hardware pads. The edge is what makes an
+   * unlit step >= 3:1 against the panel (WCAG 1.4.11); lit steps must be >= 3:1 against the fill.
+   */
+  --step-off: oklch(0.27 0.008 70);
+  --step-off-alt: oklch(0.33 0.008 70); /* every second beat group */
+  --step-edge: oklch(0.52 0.008 70);
+
+  /* Channel colours: saturated mid-tones, fills only (steps, notes). */
+  --ch-0: oklch(0.77 0.16 62); /* Kick, amber */
+  --ch-1: oklch(0.785 0.14 28); /* Clap, red */
+  --ch-2: oklch(0.84 0.17 118); /* Hat, lime */
+  --ch-3: oklch(0.77 0.14 300); /* 808, violet */
+  --ch-4: oklch(0.77 0.14 162); /* Keys, green */
+  /* For added channels (and to recolour any channel). */
+  --ch-5: oklch(0.78 0.11 215); /* cyan */
+  --ch-6: oklch(0.79 0.1 258); /* blue */
+  --ch-7: oklch(0.77 0.14 345); /* pink */
+  --ch-8: oklch(0.87 0.15 98); /* yellow */
+  --ch-9: oklch(0.8 0.1 188); /* teal */
+  --ch-10: oklch(0.8 0.12 45); /* orange */
+  --ch-11: oklch(0.8 0.05 70); /* sand */
+
+  /* Presence colours: strokes only (outlines, carets, rings), plus the picker swatches.
+     Hues about 60 degrees apart; the closest pair is ΔE2000 28 (tests/unit/contrast.test.ts). */
+  --pr-red: oklch(0.68 0.21 27);
+  --pr-yellow: oklch(0.9 0.17 100);
+  --pr-green: oklch(0.78 0.2 145);
+  --pr-cyan: oklch(0.82 0.13 210);
+  --pr-blue: oklch(0.64 0.19 262);
+  --pr-magenta: oklch(0.72 0.25 330);
+
+  /* Piano keys keep their real-world look in both themes. */
+  --key-white: oklch(0.78 0.008 70);
+  --key-black: oklch(0.19 0.008 70);
+  --key-white-text: oklch(0.16 0.008 70);
+  --key-black-text: oklch(0.88 0.008 70);
+
+  /* Signal colours: reserved meanings, nothing else may use them. */
+  --signal-record: oklch(0.66 0.2 32);
+  --signal-now: oklch(0.9 0.12 95);
+  --signal-warn: oklch(0.8 0.15 75);
+
+  /* Theme menu swatches: each theme's panel and accent, the same in every theme. */
+  --swatch-dark: oklch(0.19 0.008 70);
+  --swatch-dark-accent: oklch(0.95 0.008 70);
+  --swatch-slate: oklch(0.215 0.02 245);
+  --swatch-slate-accent: oklch(0.78 0.15 55);
+  --swatch-graphite: oklch(0.205 0.005 230);
+  --swatch-graphite-accent: oklch(0.8 0.12 185);
+  --swatch-midnight: oklch(0.21 0.03 285);
+  --swatch-midnight-accent: oklch(0.82 0.14 75);
+  --swatch-light: oklch(0.97 0.004 70);
+  --swatch-light-accent: oklch(0.17 0.008 70);
+
+  /* Roles */
+  --bg-app: var(--n1);
+  --bg-panel: var(--n2);
+  --bg-input: var(--n3);
+  --bg-hover: var(--n4);
+  --bg-pressed: var(--n5);
+  --line: var(--n6);
+  --line-strong: var(--n7);
+  --text: var(--n11);
+  --text-dim: var(--n10);
+  --text-strong: var(--n12);
+  --text-disabled: var(--n8);
+  --text-on-fill: var(--n1);
+  /* Buttons: a resting surface and edge, so a control reads as clickable before you hover it. */
+  --bg-control: var(--n3);
+  --line-control: var(--n6);
+  --icon: var(--n9);
+  --select: var(--n12);
+  --focus: var(--n12);
+  --overlay-shadow: oklch(0 0 0 / 0.5);
+
+  /* Mixer (FL's): the on light, the meter's green to yellow to red, lit routing arrows. */
+  --led-on: oklch(0.8 0.2 145);
+  --led-on-hi: oklch(0.93 0.2 145);
+  --led-glow: oklch(0.75 0.2 145 / 0.6);
+  --led-off: oklch(0.38 0.035 145);
+  --meter-low: oklch(0.72 0.19 145);
+  --meter-mid: oklch(0.85 0.17 95);
+  --meter-high: oklch(0.65 0.22 28);
+  /* Text in the mixer track box and lit arrows: green on the dark box. */
+  --route-on: oklch(0.82 0.15 145);
+
+  /* UI size (Theme menu: Small, Normal, Large, Huge): multiplies sizes below. */
+  --ui-scale: 1;
+
+  /* Type */
+  --font-sans: "Saira", system-ui, sans-serif;
+  --font-cond: "Saira Semi Condensed", "Saira", system-ui, sans-serif;
+  --font-mono: "Sometype Mono", ui-monospace, monospace;
+  --fs-meta: calc(11px * var(--ui-scale));
+  --fs-label: calc(12px * var(--ui-scale));
+  --fs-name: calc(13px * var(--ui-scale));
+  --fs-title: calc(16px * var(--ui-scale));
+  --fs-readout: calc(22px * var(--ui-scale));
+  --fw-secondary: 400;
+  --fw-label: 500;
+  --fw-strong: 600;
+
+  /* Space and size */
+  --sp-1: calc(2px * var(--ui-scale));
+  --sp-2: calc(4px * var(--ui-scale));
+  --sp-3: calc(6px * var(--ui-scale));
+  --sp-4: calc(8px * var(--ui-scale));
+  --sp-5: calc(12px * var(--ui-scale));
+  --sp-6: calc(16px * var(--ui-scale));
+  --radius-control: 2px;
+  /* Steps are upright rectangles, as in FL Studio. */
+  --step-w: calc(16px * var(--ui-scale));
+  --step-h: calc(26px * var(--ui-scale));
+  --step-gap: calc(3px * var(--ui-scale));
+  --group-gap: calc(7px * var(--ui-scale));
+  --row-h: calc(28px * var(--ui-scale));
+  --topbar-h: calc(40px * var(--ui-scale));
+  --statusbar-h: calc(30px * var(--ui-scale));
+  --hairline: 1px;
+
+  /* Motion: direct manipulation is instant; state changes are short; nothing animates in. */
+  --dur-state: 100ms;
+  color-scheme: dark;
+}
+
+/*
+ * Light theme (src/ui/theme.ts sets data-theme). The same roles with the ramp turned over: n1 is
+ * the app background and n12 the strongest text, so every "darker/lighter" rule still holds.
+ * Channel, presence and signal colours are deeper, so fills and strokes stand out on light
+ * surfaces and the light note labels stay readable. Checked by tests/unit/contrast.test.ts.
+ */
+:root[data-theme="light"] {
+  --n1: oklch(0.925 0.006 70);
+  --n2: oklch(0.97 0.004 70);
+  --n3: oklch(0.995 0.002 70);
+  --n4: oklch(0.91 0.006 70);
+  --n5: oklch(0.87 0.007 70);
+  --n6: oklch(0.8 0.008 70);
+  --n7: oklch(0.68 0.008 70);
+  --n8: oklch(0.6 0.008 70);
+  --n9: oklch(0.47 0.008 70);
+  --n10: oklch(0.4 0.008 70);
+  --n11: oklch(0.27 0.008 70);
+  --n12: oklch(0.17 0.008 70);
+
+  --step-off: oklch(0.93 0.004 70);
+  --step-off-alt: oklch(0.86 0.006 70);
+  --step-edge: oklch(0.6 0.008 70);
+
+  --ch-0: oklch(0.56 0.15 55);
+  --ch-1: oklch(0.55 0.17 28);
+  --ch-2: oklch(0.5 0.14 125);
+  --ch-3: oklch(0.52 0.16 300);
+  --ch-4: oklch(0.5 0.12 162);
+  --ch-5: oklch(0.52 0.1 215);
+  --ch-6: oklch(0.5 0.15 258);
+  --ch-7: oklch(0.55 0.17 345);
+  --ch-8: oklch(0.52 0.11 98);
+  --ch-9: oklch(0.5 0.09 188);
+  --ch-10: oklch(0.56 0.15 42);
+  --ch-11: oklch(0.52 0.05 70);
+
+  --pr-red: oklch(0.55 0.2 27);
+  --pr-yellow: oklch(0.6 0.13 85);
+  --pr-green: oklch(0.56 0.17 145);
+  --pr-cyan: oklch(0.57 0.1 215);
+  --pr-blue: oklch(0.5 0.2 262);
+  --pr-magenta: oklch(0.55 0.24 330);
+
+  --signal-record: oklch(0.55 0.2 32);
+  --signal-now: oklch(0.6 0.15 70);
+  --route-on: oklch(0.5 0.15 145);
+  --signal-warn: oklch(0.58 0.15 60);
+
+  --key-white: oklch(0.995 0.002 70);
+  --key-black: oklch(0.3 0.008 70);
+  --key-white-text: oklch(0.3 0.008 70);
+  --key-black-text: oklch(0.95 0.004 70);
+
+  --overlay-shadow: oklch(0.2 0.01 70 / 0.18);
+  color-scheme: light;
+}
+
+/*
+ * Slate: cool blue-grey panels and an orange accent, closest to FL Studio.
+ * Same roles as the default; only the neutral ramp, accent, corners and fonts change. The fonts
+ * fall back to Saira until their packages are installed.
+ */
+:root[data-theme="slate"] {
+  --n1: oklch(0.17 0.02 245);
+  --n2: oklch(0.215 0.02 245);
+  --n3: oklch(0.25 0.02 245);
+  --n4: oklch(0.28 0.02 245);
+  --n5: oklch(0.31 0.02 245);
+  --n6: oklch(0.39 0.02 245);
+  --n7: oklch(0.47 0.02 245);
+  --n8: oklch(0.62 0.02 245);
+  --n9: oklch(0.71 0.02 245);
+  --n10: oklch(0.8 0.02 245);
+  --n11: oklch(0.9 0.02 245);
+  --n12: oklch(0.96 0.02 245);
+
+  --step-off: oklch(0.28 0.02 245);
+  --step-off-alt: oklch(0.355 0.02 245);
+  --step-edge: oklch(0.53 0.02 245);
+
+  --key-white: oklch(0.8 0.02 245);
+  --key-black: oklch(0.215 0.02 245);
+  --key-white-text: oklch(0.17 0.02 245);
+  --key-black-text: oklch(0.9 0.02 245);
+
+  --select: oklch(0.78 0.15 55);
+  --focus: oklch(0.78 0.15 55);
+  --radius-control: 3px;
+  --font-sans: "Barlow Semi Condensed", "Saira Semi Condensed", "Saira", system-ui, sans-serif;
+  --font-cond: "Barlow Semi Condensed", "Saira Semi Condensed", "Saira", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Sometype Mono", ui-monospace, monospace;
+}
+
+/*
+ * Graphite: neutral grey panels and a teal accent; angular type.
+ * Same roles as the default; only the neutral ramp, accent, corners and fonts change. The fonts
+ * fall back to Saira until their packages are installed.
+ */
+:root[data-theme="graphite"] {
+  --n1: oklch(0.165 0.005 230);
+  --n2: oklch(0.205 0.005 230);
+  --n3: oklch(0.24 0.005 230);
+  --n4: oklch(0.27 0.005 230);
+  --n5: oklch(0.3 0.005 230);
+  --n6: oklch(0.38 0.005 230);
+  --n7: oklch(0.46 0.005 230);
+  --n8: oklch(0.61 0.005 230);
+  --n9: oklch(0.7 0.005 230);
+  --n10: oklch(0.8 0.005 230);
+  --n11: oklch(0.9 0.005 230);
+  --n12: oklch(0.96 0.005 230);
+
+  --step-off: oklch(0.27 0.005 230);
+  --step-off-alt: oklch(0.345 0.005 230);
+  --step-edge: oklch(0.52 0.005 230);
+
+  --key-white: oklch(0.8 0.005 230);
+  --key-black: oklch(0.205 0.005 230);
+  --key-white-text: oklch(0.165 0.005 230);
+  --key-black-text: oklch(0.9 0.005 230);
+
+  --select: oklch(0.8 0.12 185);
+  --focus: oklch(0.8 0.12 185);
+  --radius-control: 2px;
+  --font-sans: "Chakra Petch", "Saira", system-ui, sans-serif;
+  --font-cond: "Chakra Petch", "Saira", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Sometype Mono", ui-monospace, monospace;
+}
+
+/*
+ * Midnight: deep blue-violet panels and an amber accent; rounder corners.
+ * Same roles as the default; only the neutral ramp, accent, corners and fonts change. The fonts
+ * fall back to Saira until their packages are installed.
+ */
+:root[data-theme="midnight"] {
+  --n1: oklch(0.17 0.03 285);
+  --n2: oklch(0.21 0.03 285);
+  --n3: oklch(0.245 0.03 285);
+  --n4: oklch(0.275 0.03 285);
+  --n5: oklch(0.305 0.03 285);
+  --n6: oklch(0.385 0.03 285);
+  --n7: oklch(0.465 0.03 285);
+  --n8: oklch(0.61 0.03 285);
+  --n9: oklch(0.7 0.03 285);
+  --n10: oklch(0.8 0.03 285);
+  --n11: oklch(0.9 0.03 285);
+  --n12: oklch(0.96 0.03 285);
+
+  --step-off: oklch(0.275 0.03 285);
+  --step-off-alt: oklch(0.35 0.03 285);
+  --step-edge: oklch(0.53 0.03 285);
+
+  --key-white: oklch(0.8 0.03 285);
+  --key-black: oklch(0.21 0.03 285);
+  --key-white-text: oklch(0.17 0.03 285);
+  --key-black-text: oklch(0.9 0.03 285);
+
+  --select: oklch(0.82 0.14 75);
+  --focus: oklch(0.82 0.14 75);
+  --radius-control: 5px;
+  --font-sans: "Sora", "Saira", system-ui, sans-serif;
+  --font-cond: "Sora", "Saira", system-ui, sans-serif;
+  --font-mono: "DM Mono", "Sometype Mono", ui-monospace, monospace;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --step-w: calc(24px * var(--ui-scale));
+    --step-h: calc(38px * var(--ui-scale));
+    --row-h: calc(40px * var(--ui-scale));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-state: 0ms;
+  }
+}

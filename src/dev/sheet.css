@@ -1,0 +1,137 @@
+.sheet {
+  min-height: 100%;
+  padding: var(--sp-6) var(--sp-6) calc(var(--statusbar-h) + var(--sp-6));
+  background: var(--bg-panel);
+}
+
+.sheet-head h1 {
+  margin: 0 0 var(--sp-2);
+  font: var(--fw-strong) var(--fs-title) var(--font-sans);
+  color: var(--text-strong);
+}
+.sheet-head p {
+  margin: 0;
+  color: var(--text-dim);
+}
+
+.sheet-section {
+  padding: var(--sp-6) 0;
+  border-bottom: var(--hairline) solid var(--line);
+}
+.sheet-section h2 {
+  margin: 0 0 var(--sp-5);
+  font: var(--fw-strong) var(--fs-name) var(--font-sans);
+  color: var(--text-strong);
+}
+
+.sheet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--sp-4);
+}
+.sheet-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+.sheet-note {
+  color: var(--text-dim);
+  font-size: var(--fs-meta);
+}
+
+.sheet-swatches {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-4);
+}
+.sheet-swatchlabel {
+  width: 120px;
+  padding-top: var(--sp-3);
+  color: var(--text-dim);
+}
+.sheet-swatches figure,
+.sheet-states figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  margin: 0;
+}
+.sheet-swatches figcaption,
+.sheet-states figcaption {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+}
+.sheet-swatch {
+  width: 44px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  background: var(--sw);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.sheet-swatch[data-stroke] {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--sw);
+}
+
+.sheet-specimen {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+.sheet-specimen-row {
+  display: flex;
+  gap: var(--sp-6);
+}
+
+.sheet-type {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.sheet-rack {
+  display: inline-flex;
+  flex-direction: column;
+  padding: var(--sp-2) var(--sp-4);
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.sheet-rackrow {
+  display: grid;
+  grid-template-columns: 22px 16px 64px auto;
+  align-items: center;
+  gap: var(--sp-3);
+}
+.sheet-chnum {
+  font-size: var(--fs-meta);
+  color: var(--text-dim);
+  text-align: right;
+}
+.sheet-chname {
+  font: var(--fw-strong) var(--fs-name) var(--font-cond);
+}
+
+.sheet-states {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-6);
+  margin-top: var(--sp-5);
+}
+
+.sheet-patterns {
+  width: 240px;
+  background: var(--bg-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.sheet-patterns > .toolbtn,
+.sheet-patterns > .sheet-note {
+  margin: var(--sp-2) var(--sp-4);
+}
+
+.sheet-hintbar {
+  position: fixed;
+  inset: auto 0 0;
+}
