@@ -3,7 +3,21 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
-  { ignores: ["dist/**", "node_modules/**", "research_notes/**", "reports/**", "docs/**"] },
+  {
+    ignores: [
+      "dist/**",
+      "node_modules/**",
+      "research_notes/**",
+      "reports/**",
+      "docs/**",
+      "test-results/**",
+      ".wrangler/**",
+      // Local working folders next to the code (not in git).
+      "public-release-prep/**",
+      "portfolio-screenshots/**",
+      "portfolio-demo-song/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
