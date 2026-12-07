@@ -32,8 +32,7 @@
   display: grid;
   gap: 10px;
   width: max(140vw, 900px);
-  translate: -50% 0;
-  transform: rotateX(60deg);
+  transform: translateX(-50%) rotateX(60deg);
   transform-origin: 50% 100%;
 }
 .home-row {
@@ -125,8 +124,7 @@
   gap: 8px;
   width: max(140vw, 900px);
   height: 46vh;
-  translate: -50% 0;
-  transform: rotateX(60deg);
+  transform: translateX(-50%) rotateX(60deg);
   transform-origin: 50% 100%;
   opacity: 0.55;
 }
