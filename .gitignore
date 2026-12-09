@@ -21,14 +21,11 @@ playwright-report/
 .DS_Store
 Thumbs.db
 
-# Project notes and AI-session context: kept locally, never published
+# Project notes: kept locally, never published
 docs/*
 !docs/images/
 reports/
 research_notes/
-AGENTS.md
-CLAUDE.md
-.claude/
 public-release-prep/
 portfolio-screenshots/
 portfolio-demo-song/
